@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pomodoro Timer - Study Timer with Breaks | StudentCalcHub</title>
+  <meta name="description" content="Free online Pomodoro study timer. 25-minute focus sessions with 5-minute short breaks and 15-minute long breaks. Boost your study productivity."/>
+  <meta name="keywords" content="Pomodoro timer, study timer, 25 minute timer, focus timer, Pomodoro technique, productivity timer"/>
+  <meta name="google-site-verification" content="pEJWjr_8wFHjQpiwa9FmqH_xlCsNVZhlPA5p5AdNtGI"/>
+  <link rel="canonical" href="https://david80023216.github.io/studentcalchub/pomodoro-timer.html"/>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pomodoro Timer - Study Timer with Breaks | StudentCalcHub"/>
+  <meta property="og:description" content="Free online Pomodoro study timer. 25-minute focus sessions with 5-minute short breaks and 15-minute long breaks. Boost your study productivity."/>
+  <meta property="og:url" content="https://david80023216.github.io/studentcalchub/pomodoro-timer.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="StudentCalcHub"/>
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Pomodoro Timer - Study Timer with Breaks | StudentCalcHub"/>
+  <meta name="twitter:description" content="Free online Pomodoro study timer. 25-minute focus sessions with 5-minute short breaks and 15-minute long breaks. Boost your study productivity."/>
+  <!-- AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8618142757434912" crossorigin="anonymous"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f8f9fa; color: #212529; }
+    a { color: #3F51B5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header { background: #3F51B5; color: #fff; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; letter-spacing: -.5px; }
+    .logo span { color: #90CAF9; }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a { color: rgba(255,255,255,.85); font-size: .82rem; padding: 6px 10px; border-radius: 4px; transition: background .2s; }
+    nav a:hover { background: rgba(255,255,255,.15); color: #fff; text-decoration: none; }
+    .hamburger { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%); color: #fff; text-align: center; padding: 60px 24px 50px; }
+    .hero h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; }
+    .hero p { font-size: 1.1rem; opacity: .9; max-width: 600px; margin: 0 auto; }
+
+    /* Cards grid */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 48px 0; }
+    .section-title { font-size: 1.6rem; font-weight: 700; color: #3F51B5; margin-bottom: 24px; text-align: center; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 28px 24px; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(63,81,181,.15); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #1a1a2e; }
+    .card p { font-size: .9rem; color: #6c757d; line-height: 1.5; margin-bottom: 16px; }
+    .btn { display: inline-block; background: #3F51B5; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: .9rem; font-weight: 600; transition: background .2s; border: none; cursor: pointer; }
+    .btn:hover { background: #303F9F; color: #fff; text-decoration: none; }
+    .btn-outline { background: transparent; border: 2px solid #3F51B5; color: #3F51B5; }
+    .btn-outline:hover { background: #3F51B5; color: #fff; }
+
+    /* Calculator page layout */
+    .calc-wrapper { max-width: 780px; margin: 0 auto; padding: 40px 24px; }
+    .calc-header { text-align: center; margin-bottom: 32px; }
+    .calc-header h1 { font-size: 2rem; font-weight: 700; color: #1a1a2e; }
+    .calc-header p { color: #6c757d; margin-top: 8px; font-size: 1rem; }
+    .calc-card { background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,.08); padding: 32px; margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; font-size: .95rem; }
+    input, select { width: 100%; padding: 10px 14px; border: 1.5px solid #dee2e6; border-radius: 8px; font-size: 1rem; font-family: 'Inter', sans-serif; transition: border-color .2s; }
+    input:focus, select:focus { outline: none; border-color: #3F51B5; }
+    .result-box { background: linear-gradient(135deg, #3F51B5, #5C6BC0); color: #fff; border-radius: 12px; padding: 24px; text-align: center; margin-top: 20px; }
+    .result-box h2 { font-size: 1.1rem; font-weight: 600; opacity: .9; margin-bottom: 8px; }
+    .result-value { font-size: 2.8rem; font-weight: 800; margin-bottom: 4px; }
+    .result-sub { font-size: .95rem; opacity: .85; }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .result-item { background: rgba(255,255,255,.15); border-radius: 8px; padding: 12px; }
+    .result-item .r-label { font-size: .78rem; opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
+    .result-item .r-val { font-size: 1.3rem; font-weight: 700; }
+    .add-row-btn { background: #e8eaf6; color: #3F51B5; border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer; font-size: .9rem; font-weight: 600; margin-bottom: 12px; }
+    .add-row-btn:hover { background: #c5cae9; }
+    .row-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+    .row-item input { flex: 1; }
+    .row-item .del-btn { background: #ffebee; color: #c62828; border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-size: .9rem; flex-shrink: 0; }
+    .info-box { background: #e8eaf6; border-left: 4px solid #3F51B5; border-radius: 4px; padding: 14px 18px; margin: 20px 0; font-size: .9rem; color: #333; }
+    .faq { margin-top: 40px; }
+    .faq h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 18px; color: #1a1a2e; }
+    .faq-item { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.06); padding: 18px 20px; margin-bottom: 12px; }
+    .faq-item h3 { font-size: 1rem; font-weight: 600; color: #3F51B5; margin-bottom: 8px; }
+    .faq-item p { font-size: .9rem; color: #555; line-height: 1.6; }
+
+    /* Footer */
+    footer { background: #1a237e; color: rgba(255,255,255,.8); padding: 40px 24px 24px; margin-top: 60px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-bottom: 32px; }
+    .footer-col h4 { color: #fff; font-size: .95rem; font-weight: 700; margin-bottom: 12px; }
+    .footer-col a { display: block; color: rgba(255,255,255,.7); font-size: .85rem; margin-bottom: 8px; transition: color .2s; }
+    .footer-col a:hover { color: #90CAF9; text-decoration: none; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; text-align: center; font-size: .83rem; }
+
+    /* Ad container */
+    .ad-container { max-width: 970px; margin: 24px auto; text-align: center; min-height: 60px; }
+
+    /* Pomodoro */
+    .timer-display { font-size: 5rem; font-weight: 800; color: #3F51B5; text-align: center; letter-spacing: 2px; margin: 24px 0; }
+    .timer-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .timer-mode { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .mode-btn { padding: 8px 18px; border-radius: 20px; border: 2px solid #3F51B5; background: transparent; color: #3F51B5; cursor: pointer; font-weight: 600; font-size: .9rem; transition: all .2s; }
+    .mode-btn.active { background: #3F51B5; color: #fff; }
+    .session-count { text-align: center; color: #6c757d; font-size: .95rem; margin-bottom: 16px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      nav.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: #3F51B5; padding: 12px; gap: 2px; }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 1.8rem; }
+      .result-grid { grid-template-columns: 1fr; }
+      .calc-wrapper { padding: 24px 16px; }
+      .calc-card { padding: 20px; }
+    }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pomodoro Study Timer","url":"https://david80023216.github.io/studentcalchub/pomodoro-timer.html","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Student<span>CalcHub</span></a>
+    <button class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')">&#9776;</button>
+    <nav>
+      <a href="gpa-calculator.html">GPA Calculator</a>
+    <a href="grade-calculator.html">Grade Calculator</a>
+    <a href="final-grade-calculator.html">Final Grade</a>
+    <a href="test-score-calculator.html">Test Score</a>
+    <a href="student-loan-calculator.html">Student Loan</a>
+    <a href="study-time-calculator.html">Study Time</a>
+    <a href="gpa-to-percentage.html">GPA to %</a>
+    <a href="act-to-sat-calculator.html">ACT to SAT</a>
+    <a href="reading-speed-calculator.html">Reading Speed</a>
+    <a href="pomodoro-timer.html">Pomodoro Timer</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<div class="ad-container">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8618142757434912"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<main class="calc-wrapper">
+  <div class="calc-header">
+    <h1>🍅 Pomodoro Study Timer</h1>
+    <p>Use the Pomodoro Technique to maximize your study productivity with focused intervals and scheduled breaks.</p>
+  </div>
+  <div class="calc-card" style="text-align:center">
+    <div class="timer-mode">
+      <button class="mode-btn active" id="mode-work" onclick="setMode('work')">Focus (25m)</button>
+      <button class="mode-btn" id="mode-short" onclick="setMode('short')">Short Break (5m)</button>
+      <button class="mode-btn" id="mode-long" onclick="setMode('long')">Long Break (15m)</button>
+    </div>
+    <div class="timer-display" id="timer-display">25:00</div>
+    <div class="session-count">Session <span id="session-num">1</span> / 4 &nbsp;|&nbsp; Completed: <span id="completed">0</span> 🍅</div>
+    <div class="timer-controls">
+      <button class="btn" id="start-btn" onclick="startStop()">▶ Start</button>
+      <button class="btn btn-outline" onclick="resetTimer()">↺ Reset</button>
+      <button class="btn btn-outline" onclick="skipTimer()">⏭ Skip</button>
+    </div>
+    <div id="timer-status" style="color:#6c757d;font-size:.95rem;margin-top:8px">Ready to focus? Press Start!</div>
+    <div style="margin-top:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">Custom Durations (minutes)</label>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <div><label style="font-size:.8rem;color:#666">Focus</label><input type="number" id="custom-work" value="25" min="1" max="60" style="width:70px;text-align:center"></div>
+        <div><label style="font-size:.8rem;color:#666">Short Break</label><input type="number" id="custom-short" value="5" min="1" max="30" style="width:70px;text-align:center"></div>
+        <div><label style="font-size:.8rem;color:#666">Long Break</label><input type="number" id="custom-long" value="15" min="1" max="60" style="width:70px;text-align:center"></div>
+      </div>
+      <button class="add-row-btn" style="margin-top:10px" onclick="applyCustom()">Apply Custom Times</button>
+    </div>
+  </div>
+  <div class="ad-container">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8618142757434912"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  <div style="background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:24px;margin-top:24px">
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:12px">How the Pomodoro Technique Works</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;font-size:.9rem">
+      <div style="background:#e8eaf6;border-radius:8px;padding:14px"><strong>1. Choose a Task</strong><p style="margin-top:6px;color:#555">Select one task to work on during your Pomodoro session.</p></div>
+      <div style="background:#e8eaf6;border-radius:8px;padding:14px"><strong>2. Work 25 Minutes</strong><p style="margin-top:6px;color:#555">Work with full focus until the timer rings. No distractions.</p></div>
+      <div style="background:#e8eaf6;border-radius:8px;padding:14px"><strong>3. Take a Break</strong><p style="margin-top:6px;color:#555">Take a 5-minute break. After 4 sessions, take a 15-minute break.</p></div>
+      <div style="background:#e8eaf6;border-radius:8px;padding:14px"><strong>4. Repeat</strong><p style="margin-top:6px;color:#555">Each set of 4 Pomodoros = 1 full cycle. Repeat as needed.</p></div>
+    </div>
+  </div>
+  <div class="faq"><h2 style="margin-top:32px">FAQ</h2>
+    <div class="faq-item"><h3>Why does the Pomodoro Technique work?</h3><p>It combats procrastination and mental fatigue by breaking work into manageable intervals. Regular breaks prevent burnout and improve long-term retention.</p></div>
+    <div class="faq-item"><h3>Can I adjust the Pomodoro intervals?</h3><p>Yes! Use the custom duration inputs to set your own focus and break times. Some people prefer 50-minute focus sessions with 10-minute breaks.</p></div>
+  </div>
+</main>
+<div class="ad-container">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8618142757434912"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>StudentCalcHub</h4>
+        <p style="font-size:.85rem;line-height:1.6">Free online calculators for students and educators. Accurate, fast, no sign-up required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="gpa-calculator.html">GPA Calculator</a>
+      <a href="grade-calculator.html">Grade Calculator</a>
+      <a href="final-grade-calculator.html">Final Grade</a>
+      <a href="test-score-calculator.html">Test Score</a>
+      <a href="student-loan-calculator.html">Student Loan</a>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <a href="study-time-calculator.html">Study Time</a>
+      <a href="gpa-to-percentage.html">GPA to %</a>
+      <a href="act-to-sat-calculator.html">ACT to SAT</a>
+      <a href="reading-speed-calculator.html">Reading Speed</a>
+      <a href="pomodoro-timer.html">Pomodoro Timer</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 StudentCalcHub &mdash; Free Student &amp; Education Calculators. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Hamburger toggle
+  document.querySelector('.hamburger')?.addEventListener('click', function() {
+    document.querySelector('nav').classList.toggle('open');
+  });
+</script>
+<script>
+const durations={work:25,short:5,long:15};
+let currentMode='work',timeLeft=25*60,running=false,interval=null,sessions=0,completed=0;
+
+function setMode(mode){
+  if(running) return;
+  currentMode=mode;
+  timeLeft=durations[mode]*60;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('mode-'+mode).classList.add('active');
+  updateDisplay();
+  document.getElementById('timer-status').textContent=mode==='work'?'Ready to focus!':mode==='short'?'Short break time!':'Long break — great job!';
+}
+
+function updateDisplay(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  document.getElementById('timer-display').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  document.title=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' - Pomodoro Timer';
+}
+
+function startStop(){
+  if(running){
+    clearInterval(interval);running=false;
+    document.getElementById('start-btn').textContent='▶ Resume';
+    document.getElementById('timer-status').textContent='Paused. Press Resume to continue.';
+  } else {
+    running=true;
+    document.getElementById('start-btn').textContent='⏸ Pause';
+    document.getElementById('timer-status').textContent=currentMode==='work'?'Stay focused! 💪':'Taking a break... 😌';
+    interval=setInterval(()=>{
+      timeLeft--;updateDisplay();
+      if(timeLeft<=0){
+        clearInterval(interval);running=false;
+        document.getElementById('start-btn').textContent='▶ Start';
+        if(currentMode==='work'){
+          completed++;sessions++;
+          document.getElementById('completed').textContent=completed;
+          document.getElementById('session-num').textContent=((sessions%4)||4);
+          const nextMode=sessions%4===0?'long':'short';
+          document.getElementById('timer-status').textContent='🎉 Pomodoro complete! Time for a '+(nextMode==='long'?'long break!':'short break!');
+          setMode(nextMode);
+        } else {
+          document.getElementById('timer-status').textContent='Break over! Ready for session '+((sessions%4)+1)+'?';
+          setMode('work');
+        }
+      }
+    },1000);
+  }
+}
+
+function resetTimer(){
+  clearInterval(interval);running=false;
+  timeLeft=durations[currentMode]*60;
+  updateDisplay();
+  document.getElementById('start-btn').textContent='▶ Start';
+  document.getElementById('timer-status').textContent='Timer reset. Ready!';
+}
+
+function skipTimer(){
+  clearInterval(interval);running=false;
+  timeLeft=0;updateDisplay();
+  document.getElementById('start-btn').textContent='▶ Start';
+  if(currentMode==='work'){completed++;sessions++;document.getElementById('completed').textContent=completed;setMode(sessions%4===0?'long':'short');}
+  else setMode('work');
+}
+
+function applyCustom(){
+  durations.work=parseInt(document.getElementById('custom-work').value)||25;
+  durations.short=parseInt(document.getElementById('custom-short').value)||5;
+  durations.long=parseInt(document.getElementById('custom-long').value)||15;
+  clearInterval(interval);running=false;
+  timeLeft=durations[currentMode]*60;updateDisplay();
+  document.getElementById('start-btn').textContent='▶ Start';
+  document.getElementById('timer-status').textContent='Custom times applied!';
+}
+
+updateDisplay();
+</script></body></html>

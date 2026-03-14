@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GPA to Percentage Converter - 4.0 Scale to Percent | StudentCalcHub</title>
+  <meta name="description" content="Convert your GPA to percentage score and letter grade instantly. Supports 4.0 GPA scale conversion with detailed grade breakdown."/>
+  <meta name="keywords" content="GPA to percentage, GPA to percent converter, 4.0 GPA scale, GPA conversion, grade conversion"/>
+  <meta name="google-site-verification" content="pEJWjr_8wFHjQpiwa9FmqH_xlCsNVZhlPA5p5AdNtGI"/>
+  <link rel="canonical" href="https://david80023216.github.io/studentcalchub/gpa-to-percentage.html"/>
+  <!-- Open Graph -->
+  <meta property="og:title" content="GPA to Percentage Converter - 4.0 Scale to Percent | StudentCalcHub"/>
+  <meta property="og:description" content="Convert your GPA to percentage score and letter grade instantly. Supports 4.0 GPA scale conversion with detailed grade breakdown."/>
+  <meta property="og:url" content="https://david80023216.github.io/studentcalchub/gpa-to-percentage.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="StudentCalcHub"/>
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="GPA to Percentage Converter - 4.0 Scale to Percent | StudentCalcHub"/>
+  <meta name="twitter:description" content="Convert your GPA to percentage score and letter grade instantly. Supports 4.0 GPA scale conversion with detailed grade breakdown."/>
+  <!-- AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8618142757434912" crossorigin="anonymous"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f8f9fa; color: #212529; }
+    a { color: #3F51B5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header { background: #3F51B5; color: #fff; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; letter-spacing: -.5px; }
+    .logo span { color: #90CAF9; }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a { color: rgba(255,255,255,.85); font-size: .82rem; padding: 6px 10px; border-radius: 4px; transition: background .2s; }
+    nav a:hover { background: rgba(255,255,255,.15); color: #fff; text-decoration: none; }
+    .hamburger { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%); color: #fff; text-align: center; padding: 60px 24px 50px; }
+    .hero h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; }
+    .hero p { font-size: 1.1rem; opacity: .9; max-width: 600px; margin: 0 auto; }
+
+    /* Cards grid */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 48px 0; }
+    .section-title { font-size: 1.6rem; font-weight: 700; color: #3F51B5; margin-bottom: 24px; text-align: center; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 28px 24px; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(63,81,181,.15); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #1a1a2e; }
+    .card p { font-size: .9rem; color: #6c757d; line-height: 1.5; margin-bottom: 16px; }
+    .btn { display: inline-block; background: #3F51B5; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: .9rem; font-weight: 600; transition: background .2s; border: none; cursor: pointer; }
+    .btn:hover { background: #303F9F; color: #fff; text-decoration: none; }
+    .btn-outline { background: transparent; border: 2px solid #3F51B5; color: #3F51B5; }
+    .btn-outline:hover { background: #3F51B5; color: #fff; }
+
+    /* Calculator page layout */
+    .calc-wrapper { max-width: 780px; margin: 0 auto; padding: 40px 24px; }
+    .calc-header { text-align: center; margin-bottom: 32px; }
+    .calc-header h1 { font-size: 2rem; font-weight: 700; color: #1a1a2e; }
+    .calc-header p { color: #6c757d; margin-top: 8px; font-size: 1rem; }
+    .calc-card { background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,.08); padding: 32px; margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; font-size: .95rem; }
+    input, select { width: 100%; padding: 10px 14px; border: 1.5px solid #dee2e6; border-radius: 8px; font-size: 1rem; font-family: 'Inter', sans-serif; transition: border-color .2s; }
+    input:focus, select:focus { outline: none; border-color: #3F51B5; }
+    .result-box { background: linear-gradient(135deg, #3F51B5, #5C6BC0); color: #fff; border-radius: 12px; padding: 24px; text-align: center; margin-top: 20px; }
+    .result-box h2 { font-size: 1.1rem; font-weight: 600; opacity: .9; margin-bottom: 8px; }
+    .result-value { font-size: 2.8rem; font-weight: 800; margin-bottom: 4px; }
+    .result-sub { font-size: .95rem; opacity: .85; }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .result-item { background: rgba(255,255,255,.15); border-radius: 8px; padding: 12px; }
+    .result-item .r-label { font-size: .78rem; opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
+    .result-item .r-val { font-size: 1.3rem; font-weight: 700; }
+    .add-row-btn { background: #e8eaf6; color: #3F51B5; border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer; font-size: .9rem; font-weight: 600; margin-bottom: 12px; }
+    .add-row-btn:hover { background: #c5cae9; }
+    .row-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+    .row-item input { flex: 1; }
+    .row-item .del-btn { background: #ffebee; color: #c62828; border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-size: .9rem; flex-shrink: 0; }
+    .info-box { background: #e8eaf6; border-left: 4px solid #3F51B5; border-radius: 4px; padding: 14px 18px; margin: 20px 0; font-size: .9rem; color: #333; }
+    .faq { margin-top: 40px; }
+    .faq h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 18px; color: #1a1a2e; }
+    .faq-item { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.06); padding: 18px 20px; margin-bottom: 12px; }
+    .faq-item h3 { font-size: 1rem; font-weight: 600; color: #3F51B5; margin-bottom: 8px; }
+    .faq-item p { font-size: .9rem; color: #555; line-height: 1.6; }
+
+    /* Footer */
+    footer { background: #1a237e; color: rgba(255,255,255,.8); padding: 40px 24px 24px; margin-top: 60px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-bottom: 32px; }
+    .footer-col h4 { color: #fff; font-size: .95rem; font-weight: 700; margin-bottom: 12px; }
+    .footer-col a { display: block; color: rgba(255,255,255,.7); font-size: .85rem; margin-bottom: 8px; transition: color .2s; }
+    .footer-col a:hover { color: #90CAF9; text-decoration: none; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; text-align: center; font-size: .83rem; }
+
+    /* Ad container */
+    .ad-container { max-width: 970px; margin: 24px auto; text-align: center; min-height: 60px; }
+
+    /* Pomodoro */
+    .timer-display { font-size: 5rem; font-weight: 800; color: #3F51B5; text-align: center; letter-spacing: 2px; margin: 24px 0; }
+    .timer-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .timer-mode { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .mode-btn { padding: 8px 18px; border-radius: 20px; border: 2px solid #3F51B5; background: transparent; color: #3F51B5; cursor: pointer; font-weight: 600; font-size: .9rem; transition: all .2s; }
+    .mode-btn.active { background: #3F51B5; color: #fff; }
+    .session-count { text-align: center; color: #6c757d; font-size: .95rem; margin-bottom: 16px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      nav.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: #3F51B5; padding: 12px; gap: 2px; }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 1.8rem; }
+      .result-grid { grid-template-columns: 1fr; }
+      .calc-wrapper { padding: 24px 16px; }
+      .calc-card { padding: 20px; }
+    }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GPA to Percentage Converter","url":"https://david80023216.github.io/studentcalchub/gpa-to-percentage.html","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Student<span>CalcHub</span></a>
+    <button class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')">&#9776;</button>
+    <nav>
+      <a href="gpa-calculator.html">GPA Calculator</a>
+    <a href="grade-calculator.html">Grade Calculator</a>
+    <a href="final-grade-calculator.html">Final Grade</a>
+    <a href="test-score-calculator.html">Test Score</a>
+    <a href="student-loan-calculator.html">Student Loan</a>
+    <a href="study-time-calculator.html">Study Time</a>
+    <a href="gpa-to-percentage.html">GPA to %</a>
+    <a href="act-to-sat-calculator.html">ACT to SAT</a>
+    <a href="reading-speed-calculator.html">Reading Speed</a>
+    <a href="pomodoro-timer.html">Pomodoro Timer</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<div class="ad-container">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8618142757434912"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<main class="calc-wrapper">
+  <div class="calc-header">
+    <h1>GPA to Percentage Converter</h1>
+    <p>Convert your GPA on the 4.0 scale to a percentage score and letter grade.</p>
+  </div>
+  <div class="calc-card">
+    <div class="form-group">
+      <label>Your GPA (0.0 – 4.0)</label>
+      <input type="number" id="gpa-input" placeholder="e.g. 3.5" min="0" max="4" step="0.01">
+    </div>
+    <button class="btn" onclick="convertGPA()" style="width:100%;padding:14px;font-size:1rem;">Convert GPA</button>
+    <div id="gpa-pct-result" style="display:none" class="result-box">
+      <h2>Equivalent Percentage</h2>
+      <div class="result-value" id="pct-val">—</div>
+      <div class="result-sub" id="pct-letter">—</div>
+    </div>
+  </div>
+  <div class="ad-container">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8618142757434912"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  <div style="background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:24px;margin-top:24px;">
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:16px;color:#1a1a2e">GPA Conversion Table</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+      <thead><tr style="background:#3F51B5;color:#fff"><th style="padding:10px;text-align:left">Letter</th><th style="padding:10px">GPA</th><th style="padding:10px">Percentage</th></tr></thead>
+      <tbody id="conv-table"></tbody>
+    </table>
+  </div>
+  <div class="faq"><h2 style="margin-top:32px">FAQ</h2>
+    <div class="faq-item"><h3>Is there a universal GPA to percentage conversion?</h3><p>No universal standard exists. The most common scale uses A=4.0=93-100%, B=3.0=83-86%, C=2.0=73-76%, D=1.0=63-66%, F=0.0=below 60%.</p></div>
+    <div class="faq-item"><h3>What is a 3.5 GPA in percentage?</h3><p>A 3.5 GPA is approximately 90-92%, which corresponds to an A- letter grade on most grading scales.</p></div>
+  </div>
+</main>
+<div class="ad-container">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8618142757434912"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>StudentCalcHub</h4>
+        <p style="font-size:.85rem;line-height:1.6">Free online calculators for students and educators. Accurate, fast, no sign-up required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="gpa-calculator.html">GPA Calculator</a>
+      <a href="grade-calculator.html">Grade Calculator</a>
+      <a href="final-grade-calculator.html">Final Grade</a>
+      <a href="test-score-calculator.html">Test Score</a>
+      <a href="student-loan-calculator.html">Student Loan</a>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <a href="study-time-calculator.html">Study Time</a>
+      <a href="gpa-to-percentage.html">GPA to %</a>
+      <a href="act-to-sat-calculator.html">ACT to SAT</a>
+      <a href="reading-speed-calculator.html">Reading Speed</a>
+      <a href="pomodoro-timer.html">Pomodoro Timer</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 StudentCalcHub &mdash; Free Student &amp; Education Calculators. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Hamburger toggle
+  document.querySelector('.hamburger')?.addEventListener('click', function() {
+    document.querySelector('nav').classList.toggle('open');
+  });
+</script>
+<script>
+const convTable = [
+  ['A+',4.0,'97-100'],['A',4.0,'93-96'],['A-',3.7,'90-92'],
+  ['B+',3.3,'87-89'],['B',3.0,'83-86'],['B-',2.7,'80-82'],
+  ['C+',2.3,'77-79'],['C',2.0,'73-76'],['C-',1.7,'70-72'],
+  ['D+',1.3,'67-69'],['D',1.0,'63-66'],['D-',0.7,'60-62'],
+  ['F',0.0,'0-59']
+];
+const tbody=document.getElementById('conv-table');
+convTable.forEach(([l,g,p],i)=>{
+  const tr=document.createElement('tr');
+  tr.style.background=i%2?'#f8f9fa':'#fff';
+  tr.innerHTML=`<td style="padding:9px 10px;font-weight:600">${l}</td><td style="padding:9px 10px;text-align:center">${g.toFixed(1)}</td><td style="padding:9px 10px;text-align:center">${p}%</td>`;
+  tbody.appendChild(tr);
+});
+
+function convertGPA() {
+  const gpa=parseFloat(document.getElementById('gpa-input').value);
+  if(isNaN(gpa)||gpa<0||gpa>4){alert('Please enter a GPA between 0.0 and 4.0');return;}
+  // Linear interpolation per standard scale
+  let pct, letter;
+  if(gpa>=4.0){pct=98;letter='A+'}
+  else if(gpa>=3.7){pct=Math.round(90+(gpa-3.7)/0.3*2);letter='A-'}
+  else if(gpa>=3.3){pct=Math.round(87+(gpa-3.3)/0.4*2);letter='B+'}
+  else if(gpa>=3.0){pct=Math.round(83+(gpa-3.0)/0.3*3);letter='B'}
+  else if(gpa>=2.7){pct=Math.round(80+(gpa-2.7)/0.3*2);letter='B-'}
+  else if(gpa>=2.3){pct=Math.round(77+(gpa-2.3)/0.4*2);letter='C+'}
+  else if(gpa>=2.0){pct=Math.round(73+(gpa-2.0)/0.3*3);letter='C'}
+  else if(gpa>=1.7){pct=Math.round(70+(gpa-1.7)/0.3*2);letter='C-'}
+  else if(gpa>=1.3){pct=Math.round(67+(gpa-1.3)/0.4*2);letter='D+'}
+  else if(gpa>=1.0){pct=Math.round(63+(gpa-1.0)/0.3*3);letter='D'}
+  else if(gpa>=0.7){pct=Math.round(60+(gpa-0.7)/0.3*2);letter='D-'}
+  else{pct=Math.round(gpa/0.7*59);letter='F'}
+  document.getElementById('pct-val').textContent=pct+'%';
+  document.getElementById('pct-letter').textContent=letter+' — GPA: '+gpa.toFixed(2);
+  document.getElementById('gpa-pct-result').style.display='block';
+}
+</script></body></html>
